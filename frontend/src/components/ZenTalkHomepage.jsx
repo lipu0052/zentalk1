@@ -113,10 +113,10 @@ const ZenTalkHomepage = () => {
         {/* Animated Particles Background */}
         <div className="absolute inset-0 overflow-hidden">
           {/* Floating particles */}
-          {[...Array(50)].map((_, i) => (
+          {[...Array(80)].map((_, i) => (
             <div
               key={i}
-              className="absolute w-1 h-1 bg-cyan-400 rounded-full opacity-70 animate-pulse"
+              className="absolute w-1 h-1 bg-cyan-400 rounded-full opacity-80 animate-pulse"
               style={{
                 left: `${Math.random() * 100}%`,
                 top: `${Math.random() * 100}%`,
@@ -126,11 +126,25 @@ const ZenTalkHomepage = () => {
             ></div>
           ))}
           
-          {/* Larger glowing orbs */}
-          {[...Array(20)].map((_, i) => (
+          {/* Medium particles */}
+          {[...Array(40)].map((_, i) => (
             <div
-              key={i + 50}
-              className="absolute w-2 h-2 bg-blue-400 rounded-full opacity-50 animate-pulse blur-sm"
+              key={i + 80}
+              className="absolute w-1.5 h-1.5 bg-blue-300 rounded-full opacity-60 animate-pulse"
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+                animationDelay: `${Math.random() * 4}s`,
+                animationDuration: `${3 + Math.random() * 5}s`
+              }}
+            ></div>
+          ))}
+          
+          {/* Larger glowing orbs */}
+          {[...Array(25)].map((_, i) => (
+            <div
+              key={i + 120}
+              className="absolute w-2 h-2 bg-blue-400 rounded-full opacity-70 animate-pulse blur-sm"
               style={{
                 left: `${Math.random() * 100}%`,
                 top: `${Math.random() * 100}%`,
