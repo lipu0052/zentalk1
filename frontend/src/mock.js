@@ -5,7 +5,7 @@ export const heroData = {
   tagline: "Find Your Audio Zen",
   description: "Immerse yourself in crystal-clear sound that transforms every listening experience into a moment of pure audio bliss.",
   ctaText: "Explore Sound",
-  heroImage: "https://images.unsplash.com/photo-1739764574592-1dcd5d978a53"
+  heroImage: "https://images.unsplash.com/photo-1737885197886-9e34a03ad226"
 };
 
 export const navigationItems = [
