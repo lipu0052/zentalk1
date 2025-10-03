@@ -108,69 +108,175 @@ const ZenTalkHomepage = () => {
         </div>
       </header>
 
-      {/* Hero Section */}
-      <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden">
-        {/* Animated Background Elements */}
+      {/* Hero Section - Aurora Sound Style */}
+      <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900">
+        {/* Animated Particles Background */}
         <div className="absolute inset-0 overflow-hidden">
-          <div className="absolute top-20 left-10 w-72 h-72 bg-gradient-to-br from-indigo-400/20 to-purple-400/20 rounded-full blur-3xl animate-pulse"></div>
-          <div className="absolute bottom-20 right-10 w-96 h-96 bg-gradient-to-br from-blue-400/20 to-cyan-400/20 rounded-full blur-3xl animate-pulse" style={{animationDelay: '1s'}}></div>
-          <div className="absolute top-1/2 left-1/2 transform -translate-x-1/2 -translate-y-1/2 w-[800px] h-[800px] bg-gradient-to-br from-indigo-300/10 to-purple-300/10 rounded-full blur-3xl animate-pulse" style={{animationDelay: '2s'}}></div>
+          {/* Floating particles */}
+          {[...Array(50)].map((_, i) => (
+            <div
+              key={i}
+              className="absolute w-1 h-1 bg-cyan-400 rounded-full opacity-70 animate-pulse"
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+                animationDelay: `${Math.random() * 3}s`,
+                animationDuration: `${2 + Math.random() * 4}s`
+              }}
+            ></div>
+          ))}
+          
+          {/* Larger glowing orbs */}
+          {[...Array(20)].map((_, i) => (
+            <div
+              key={i + 50}
+              className="absolute w-2 h-2 bg-blue-400 rounded-full opacity-50 animate-pulse blur-sm"
+              style={{
+                left: `${Math.random() * 100}%`,
+                top: `${Math.random() * 100}%`,
+                animationDelay: `${Math.random() * 5}s`,
+                animationDuration: `${3 + Math.random() * 6}s`
+              }}
+            ></div>
+          ))}
+
+          {/* Sound wave effects */}
+          <div className="absolute top-1/2 left-20 transform -translate-y-1/2">
+            <svg width="400" height="300" viewBox="0 0 400 300" className="opacity-60">
+              <path
+                d="M0 150 Q100 50 200 150 T400 150"
+                stroke="url(#gradient1)"
+                strokeWidth="3"
+                fill="none"
+                className="animate-pulse"
+              />
+              <path
+                d="M0 150 Q100 100 200 150 T400 150"
+                stroke="url(#gradient1)"
+                strokeWidth="2"
+                fill="none"
+                className="animate-pulse"
+                style={{ animationDelay: '0.5s' }}
+              />
+              <path
+                d="M0 150 Q100 200 200 150 T400 150"
+                stroke="url(#gradient1)"
+                strokeWidth="2"
+                fill="none"
+                className="animate-pulse"
+                style={{ animationDelay: '1s' }}
+              />
+              <defs>
+                <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#06b6d4" stopOpacity="0" />
+                  <stop offset="50%" stopColor="#06b6d4" stopOpacity="0.8" />
+                  <stop offset="100%" stopColor="#06b6d4" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
+
+          <div className="absolute top-1/2 right-20 transform -translate-y-1/2 rotate-180">
+            <svg width="400" height="300" viewBox="0 0 400 300" className="opacity-60">
+              <path
+                d="M0 150 Q100 50 200 150 T400 150"
+                stroke="url(#gradient2)"
+                strokeWidth="3"
+                fill="none"
+                className="animate-pulse"
+              />
+              <path
+                d="M0 150 Q100 100 200 150 T400 150"
+                stroke="url(#gradient2)"
+                strokeWidth="2"
+                fill="none"
+                className="animate-pulse"
+                style={{ animationDelay: '0.3s' }}
+              />
+              <path
+                d="M0 150 Q100 200 200 150 T400 150"
+                stroke="url(#gradient2)"
+                strokeWidth="2"
+                fill="none"
+                className="animate-pulse"
+                style={{ animationDelay: '0.7s' }}
+              />
+              <defs>
+                <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stopColor="#0ea5e9" stopOpacity="0" />
+                  <stop offset="50%" stopColor="#0ea5e9" stopOpacity="0.8" />
+                  <stop offset="100%" stopColor="#0ea5e9" stopOpacity="0" />
+                </linearGradient>
+              </defs>
+            </svg>
+          </div>
         </div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="mb-8">
-            <h1 className="text-5xl md:text-7xl lg:text-8xl font-bold mb-6 bg-gradient-to-r from-slate-800 via-indigo-800 to-purple-800 bg-clip-text text-transparent">
+            <h1 className="text-6xl md:text-8xl lg:text-9xl font-bold mb-6 text-white drop-shadow-2xl tracking-wider">
               {heroData.title}
             </h1>
-            <p className="text-xl md:text-2xl lg:text-3xl text-slate-600 mb-4 font-light">
+            <p className="text-2xl md:text-3xl lg:text-4xl text-cyan-200 mb-12 font-light drop-shadow-lg">
               {heroData.tagline}
-            </p>
-            <p className="text-lg md:text-xl text-slate-500 max-w-3xl mx-auto mb-12 leading-relaxed">
-              {heroData.description}
             </p>
           </div>
 
-          {/* Hero Product Image */}
-          <div className="relative mb-12">
-            <div className="relative w-80 h-80 md:w-96 md:h-96 lg:w-[500px] lg:h-[500px] mx-auto">
-              {/* Floating rings */}
-              <div className="absolute inset-0 rounded-full border-2 border-indigo-200/50 animate-spin" style={{animationDuration: '20s'}}></div>
-              <div className="absolute inset-4 rounded-full border-2 border-purple-200/50 animate-spin" style={{animationDuration: '15s', animationDirection: 'reverse'}}></div>
-              <div className="absolute inset-8 rounded-full border-2 border-blue-200/50 animate-spin" style={{animationDuration: '10s'}}></div>
+          {/* Hero Product Image with Circular Platform */}
+          <div className="relative mb-16">
+            <div className="relative w-96 h-96 md:w-[500px] md:h-[500px] lg:w-[600px] lg:h-[600px] mx-auto">
+              {/* Circular platform base */}
+              <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-80 h-20 md:w-96 md:h-24 lg:w-[450px] lg:h-28">
+                {/* Glowing platform rings */}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent rounded-full blur-lg"></div>
+                <div className="absolute inset-2 bg-gradient-to-r from-transparent via-blue-400/40 to-transparent rounded-full blur-md"></div>
+                <div className="absolute inset-4 bg-gradient-to-r from-transparent via-cyan-300/50 to-transparent rounded-full blur-sm"></div>
+                
+                {/* Concentric rings */}
+                {[...Array(5)].map((_, i) => (
+                  <div
+                    key={i}
+                    className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 border border-cyan-400/20 rounded-full animate-pulse"
+                    style={{
+                      width: `${100 + i * 60}px`,
+                      height: `${20 + i * 12}px`,
+                      animationDelay: `${i * 0.5}s`,
+                      animationDuration: '3s'
+                    }}
+                  ></div>
+                ))}
+              </div>
               
               {/* Product Image */}
-              <div className="absolute inset-12 flex items-center justify-center">
-                <img
-                  src={heroData.heroImage}
-                  alt="ZenTalk Headphones"
-                  className="w-full h-full object-contain drop-shadow-2xl transform hover:scale-105 transition-transform duration-500"
-                />
+              <div className="absolute inset-0 flex items-center justify-center">
+                <div className="relative">
+                  <img
+                    src={heroData.heroImage}
+                    alt="ZenTalk Headphones"
+                    className="w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 object-contain drop-shadow-2xl transform hover:scale-105 transition-transform duration-500 filter brightness-110"
+                  />
+                  {/* Glow effect around headphones */}
+                  <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/20 via-transparent to-blue-400/20 rounded-full blur-3xl"></div>
+                </div>
               </div>
             </div>
           </div>
+        </div>
 
-          {/* CTA Button */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
-            <Button 
-              size="lg" 
-              className="bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700 text-white px-8 py-4 text-lg font-semibold rounded-full shadow-xl hover:shadow-2xl transform hover:scale-105 transition-all duration-300"
-            >
-              <Play className="w-5 h-5 mr-2" />
-              {heroData.ctaText}
-            </Button>
-            <Button 
-              variant="outline" 
-              size="lg"
-              className="border-2 border-indigo-600 text-indigo-600 hover:bg-indigo-600 hover:text-white px-8 py-4 text-lg font-semibold rounded-full transition-all duration-300"
-            >
-              Learn More
-            </Button>
-          </div>
+        {/* Explore Sound Button - Bottom Right */}
+        <div className="absolute bottom-16 right-16 z-20">
+          <Button 
+            size="lg" 
+            className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-white px-8 py-4 text-lg font-semibold rounded-full shadow-2xl hover:shadow-cyan-500/25 transform hover:scale-105 transition-all duration-300 border border-cyan-400/30 backdrop-blur-sm"
+          >
+            <Play className="w-5 h-5 mr-2" />
+            {heroData.ctaText}
+          </Button>
         </div>
 
         {/* Scroll Indicator */}
         <div className="absolute bottom-8 left-1/2 transform -translate-x-1/2 animate-bounce">
-          <ChevronDown className="w-8 h-8 text-slate-400" />
+          <ChevronDown className="w-8 h-8 text-cyan-400" />
         </div>
       </section>
 
