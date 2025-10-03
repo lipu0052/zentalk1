@@ -80,7 +80,7 @@ const ZenTalkHomepage = () => {
                   className="w-8 h-8 lg:w-10 lg:h-10 object-contain"
                 />
               </div>
-              <span className="text-xl lg:text-2xl font-bold bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
+              <span className="text-xl lg:text-2xl font-bold text-white drop-shadow-lg">
                 ZenTalk
               </span>
             </div>
