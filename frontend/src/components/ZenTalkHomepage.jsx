@@ -91,18 +91,18 @@ const ZenTalkHomepage = () => {
                 <a
                   key={index}
                   href={item.href}
-                  className="text-slate-700 hover:text-indigo-600 font-medium transition-colors duration-200 relative group"
+                  className="text-cyan-200 hover:text-cyan-400 font-medium transition-colors duration-200 relative group"
                 >
                   {item.name}
-                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-indigo-600 to-purple-600 transition-all duration-300 group-hover:w-full"></span>
+                  <span className="absolute -bottom-1 left-0 w-0 h-0.5 bg-gradient-to-r from-cyan-400 to-blue-400 transition-all duration-300 group-hover:w-full"></span>
                 </a>
               ))}
             </nav>
 
             {/* Right side */}
             <div className="flex items-center space-x-4">
-              <Search className="w-5 h-5 text-slate-600 cursor-pointer hover:text-indigo-600 transition-colors" />
-              <Menu className="w-6 h-6 text-slate-600 cursor-pointer md:hidden" />
+              <Search className="w-5 h-5 text-cyan-300 cursor-pointer hover:text-cyan-400 transition-colors" />
+              <Menu className="w-6 h-6 text-cyan-300 cursor-pointer md:hidden" />
             </div>
           </div>
         </div>
