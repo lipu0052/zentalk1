@@ -76,9 +76,9 @@ const ZenTalkHomepage = () => {
               <img 
                 src="https://customer-assets.emergentagent.com/job_c6f47657-070c-416e-9690-125d6bfffd14/artifacts/xzczfnek_Image_fx%20%286%29%20%283%29.png" 
                 alt="ZenTalk Logo" 
-                className="w-12 h-12 lg:w-16 lg:h-16 object-contain drop-shadow-lg"
+                className="w-16 h-16 lg:w-20 lg:h-20 object-contain drop-shadow-lg"
               />
-              <span className="text-xl lg:text-2xl font-bold text-white drop-shadow-lg">
+              <span className="text-2xl lg:text-3xl font-bold text-white drop-shadow-lg">
                 ZenTalk
               </span>
             </div>
