@@ -73,7 +73,7 @@ const ZenTalkHomepage = () => {
           <div className="flex items-center justify-between h-16 lg:h-20">
             {/* Logo */}
             <div className="flex items-center space-x-3">
-              <div className="w-10 h-10 lg:w-12 lg:h-12 bg-gradient-to-br from-indigo-600 to-purple-600 rounded-lg flex items-center justify-center">
+              <div className="w-10 h-10 lg:w-12 lg:h-12 bg-gradient-to-br from-cyan-500 to-blue-600 rounded-lg flex items-center justify-center shadow-lg shadow-cyan-500/25">
                 <img 
                   src="https://customer-assets.emergentagent.com/job_c6f47657-070c-416e-9690-125d6bfffd14/artifacts/xzczfnek_Image_fx%20%286%29%20%283%29.png" 
                   alt="ZenTalk Logo" 
