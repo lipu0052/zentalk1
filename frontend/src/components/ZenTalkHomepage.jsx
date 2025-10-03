@@ -292,15 +292,29 @@ const ZenTalkHomepage = () => {
           </div>
         </div>
 
-        {/* Explore Sound Button - Bottom Right */}
+        {/* Explore Sound Button - Bottom Right with Aurora Effect */}
         <div className="absolute bottom-16 right-16 z-20">
-          <Button 
-            size="lg" 
-            className="bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-white px-8 py-4 text-lg font-semibold rounded-full shadow-2xl hover:shadow-cyan-500/25 transform hover:scale-105 transition-all duration-300 border border-cyan-400/30 backdrop-blur-sm"
-          >
-            <Play className="w-5 h-5 mr-2" />
-            {heroData.ctaText}
-          </Button>
+          <div className="relative">
+            {/* Outer glow rings */}
+            <div className="absolute inset-0 bg-cyan-400/30 rounded-full blur-xl scale-150 animate-pulse"></div>
+            <div className="absolute inset-0 bg-cyan-300/40 rounded-full blur-lg scale-125 animate-pulse" style={{animationDelay: '0.5s'}}></div>
+            <div className="absolute inset-0 bg-cyan-200/50 rounded-full blur-md scale-110 animate-pulse" style={{animationDelay: '1s'}}></div>
+            
+            {/* Main button */}
+            <Button 
+              size="lg" 
+              className="relative bg-gradient-to-r from-cyan-400 via-cyan-300 to-blue-400 hover:from-cyan-300 hover:via-cyan-200 hover:to-blue-300 text-slate-900 px-8 py-4 text-lg font-bold rounded-full shadow-2xl border-2 border-cyan-200/80 backdrop-blur-sm transform hover:scale-105 transition-all duration-300"
+              style={{
+                boxShadow: '0 0 30px rgba(6, 182, 212, 0.6), 0 0 60px rgba(6, 182, 212, 0.4), inset 0 0 20px rgba(255, 255, 255, 0.2)'
+              }}
+            >
+              <Play className="w-5 h-5 mr-2 text-slate-800" />
+              <span className="text-slate-800 font-bold">{heroData.ctaText}</span>
+            </Button>
+            
+            {/* Inner glow effect */}
+            <div className="absolute inset-1 bg-gradient-to-r from-white/20 to-transparent rounded-full pointer-events-none"></div>
+          </div>
         </div>
 
         {/* Scroll Indicator */}
