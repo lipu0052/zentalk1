@@ -108,123 +108,19 @@ const ZenTalkHomepage = () => {
         </div>
       </header>
 
-      {/* Hero Section - Aurora Sound Style */}
-      <section id="hero" className="relative min-h-screen flex items-center justify-center overflow-hidden bg-gradient-to-br from-slate-900 via-blue-900 to-slate-900">
-        {/* Animated Particles Background */}
-        <div className="absolute inset-0 overflow-hidden">
-          {/* Floating particles */}
-          {[...Array(80)].map((_, i) => (
-            <div
-              key={i}
-              className="absolute w-1 h-1 bg-cyan-400 rounded-full opacity-80 animate-pulse"
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 3}s`,
-                animationDuration: `${2 + Math.random() * 4}s`
-              }}
-            ></div>
-          ))}
-          
-          {/* Medium particles */}
-          {[...Array(40)].map((_, i) => (
-            <div
-              key={i + 80}
-              className="absolute w-1.5 h-1.5 bg-blue-300 rounded-full opacity-60 animate-pulse"
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 4}s`,
-                animationDuration: `${3 + Math.random() * 5}s`
-              }}
-            ></div>
-          ))}
-          
-          {/* Larger glowing orbs */}
-          {[...Array(25)].map((_, i) => (
-            <div
-              key={i + 120}
-              className="absolute w-2 h-2 bg-blue-400 rounded-full opacity-70 animate-pulse blur-sm"
-              style={{
-                left: `${Math.random() * 100}%`,
-                top: `${Math.random() * 100}%`,
-                animationDelay: `${Math.random() * 5}s`,
-                animationDuration: `${3 + Math.random() * 6}s`
-              }}
-            ></div>
-          ))}
-
-          {/* Sound wave effects */}
-          <div className="absolute top-1/2 left-20 transform -translate-y-1/2">
-            <svg width="400" height="300" viewBox="0 0 400 300" className="opacity-60">
-              <path
-                d="M0 150 Q100 50 200 150 T400 150"
-                stroke="url(#gradient1)"
-                strokeWidth="3"
-                fill="none"
-                className="animate-pulse"
-              />
-              <path
-                d="M0 150 Q100 100 200 150 T400 150"
-                stroke="url(#gradient1)"
-                strokeWidth="2"
-                fill="none"
-                className="animate-pulse"
-                style={{ animationDelay: '0.5s' }}
-              />
-              <path
-                d="M0 150 Q100 200 200 150 T400 150"
-                stroke="url(#gradient1)"
-                strokeWidth="2"
-                fill="none"
-                className="animate-pulse"
-                style={{ animationDelay: '1s' }}
-              />
-              <defs>
-                <linearGradient id="gradient1" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#06b6d4" stopOpacity="0" />
-                  <stop offset="50%" stopColor="#06b6d4" stopOpacity="0.8" />
-                  <stop offset="100%" stopColor="#06b6d4" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-
-          <div className="absolute top-1/2 right-20 transform -translate-y-1/2 rotate-180">
-            <svg width="400" height="300" viewBox="0 0 400 300" className="opacity-60">
-              <path
-                d="M0 150 Q100 50 200 150 T400 150"
-                stroke="url(#gradient2)"
-                strokeWidth="3"
-                fill="none"
-                className="animate-pulse"
-              />
-              <path
-                d="M0 150 Q100 100 200 150 T400 150"
-                stroke="url(#gradient2)"
-                strokeWidth="2"
-                fill="none"
-                className="animate-pulse"
-                style={{ animationDelay: '0.3s' }}
-              />
-              <path
-                d="M0 150 Q100 200 200 150 T400 150"
-                stroke="url(#gradient2)"
-                strokeWidth="2"
-                fill="none"
-                className="animate-pulse"
-                style={{ animationDelay: '0.7s' }}
-              />
-              <defs>
-                <linearGradient id="gradient2" x1="0%" y1="0%" x2="100%" y2="0%">
-                  <stop offset="0%" stopColor="#0ea5e9" stopOpacity="0" />
-                  <stop offset="50%" stopColor="#0ea5e9" stopOpacity="0.8" />
-                  <stop offset="100%" stopColor="#0ea5e9" stopOpacity="0" />
-                </linearGradient>
-              </defs>
-            </svg>
-          </div>
-        </div>
+      {/* Hero Section - Using Aurora Sound Background Image */}
+      <section 
+        id="hero" 
+        className="relative min-h-screen flex items-center justify-center overflow-hidden"
+        style={{
+          backgroundImage: `url('https://customer-assets.emergentagent.com/job_zen-sound-space/artifacts/04662jry_1759473742.png')`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center',
+          backgroundRepeat: 'no-repeat'
+        }}
+      >
+        {/* Dark overlay for text readability */}
+        <div className="absolute inset-0 bg-slate-900/20"></div>
 
         <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
           <div className="mb-8">
@@ -234,61 +130,6 @@ const ZenTalkHomepage = () => {
             <p className="text-2xl md:text-3xl lg:text-4xl text-cyan-200 mb-12 font-light drop-shadow-lg">
               {heroData.tagline}
             </p>
-          </div>
-
-          {/* Hero Product Image with Circular Platform */}
-          <div className="relative mb-16">
-            <div className="relative w-96 h-96 md:w-[500px] md:h-[500px] lg:w-[600px] lg:h-[600px] mx-auto">
-              {/* Circular platform base */}
-              <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-96 h-24 md:w-[450px] md:h-28 lg:w-[550px] lg:h-32">
-                {/* Glowing platform rings - More intense glow */}
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent rounded-full blur-2xl"></div>
-                <div className="absolute inset-1 bg-gradient-to-r from-transparent via-blue-400/50 to-transparent rounded-full blur-xl"></div>
-                <div className="absolute inset-2 bg-gradient-to-r from-transparent via-cyan-300/60 to-transparent rounded-full blur-lg"></div>
-                <div className="absolute inset-3 bg-gradient-to-r from-transparent via-blue-300/70 to-transparent rounded-full blur-md"></div>
-                
-                {/* Concentric rings - More dramatic */}
-                {[...Array(7)].map((_, i) => (
-                  <div
-                    key={i}
-                    className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 border border-cyan-400/30 rounded-full animate-pulse"
-                    style={{
-                      width: `${120 + i * 70}px`,
-                      height: `${24 + i * 14}px`,
-                      animationDelay: `${i * 0.3}s`,
-                      animationDuration: '4s'
-                    }}
-                  ></div>
-                ))}
-                
-                {/* Additional glowing circles */}
-                {[...Array(3)].map((_, i) => (
-                  <div
-                    key={i + 7}
-                    className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-cyan-400/10 rounded-full animate-pulse blur-sm"
-                    style={{
-                      width: `${200 + i * 100}px`,
-                      height: `${40 + i * 20}px`,
-                      animationDelay: `${i * 0.7}s`,
-                      animationDuration: '5s'
-                    }}
-                  ></div>
-                ))}
-              </div>
-              
-              {/* Product Image */}
-              <div className="absolute inset-0 flex items-center justify-center">
-                <div className="relative">
-                  <img
-                    src={heroData.heroImage}
-                    alt="ZenTalk Headphones"
-                    className="w-64 h-64 md:w-80 md:h-80 lg:w-96 lg:h-96 object-contain drop-shadow-2xl transform hover:scale-105 transition-transform duration-500 filter brightness-110"
-                  />
-                  {/* Glow effect around headphones */}
-                  <div className="absolute inset-0 bg-gradient-to-br from-cyan-400/20 via-transparent to-blue-400/20 rounded-full blur-3xl"></div>
-                </div>
-              </div>
-            </div>
           </div>
         </div>
 
