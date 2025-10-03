@@ -240,22 +240,37 @@ const ZenTalkHomepage = () => {
           <div className="relative mb-16">
             <div className="relative w-96 h-96 md:w-[500px] md:h-[500px] lg:w-[600px] lg:h-[600px] mx-auto">
               {/* Circular platform base */}
-              <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-80 h-20 md:w-96 md:h-24 lg:w-[450px] lg:h-28">
-                {/* Glowing platform rings */}
-                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-400/30 to-transparent rounded-full blur-lg"></div>
-                <div className="absolute inset-2 bg-gradient-to-r from-transparent via-blue-400/40 to-transparent rounded-full blur-md"></div>
-                <div className="absolute inset-4 bg-gradient-to-r from-transparent via-cyan-300/50 to-transparent rounded-full blur-sm"></div>
+              <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 w-96 h-24 md:w-[450px] md:h-28 lg:w-[550px] lg:h-32">
+                {/* Glowing platform rings - More intense glow */}
+                <div className="absolute inset-0 bg-gradient-to-r from-transparent via-cyan-400/40 to-transparent rounded-full blur-2xl"></div>
+                <div className="absolute inset-1 bg-gradient-to-r from-transparent via-blue-400/50 to-transparent rounded-full blur-xl"></div>
+                <div className="absolute inset-2 bg-gradient-to-r from-transparent via-cyan-300/60 to-transparent rounded-full blur-lg"></div>
+                <div className="absolute inset-3 bg-gradient-to-r from-transparent via-blue-300/70 to-transparent rounded-full blur-md"></div>
                 
-                {/* Concentric rings */}
-                {[...Array(5)].map((_, i) => (
+                {/* Concentric rings - More dramatic */}
+                {[...Array(7)].map((_, i) => (
                   <div
                     key={i}
-                    className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 border border-cyan-400/20 rounded-full animate-pulse"
+                    className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 border border-cyan-400/30 rounded-full animate-pulse"
                     style={{
-                      width: `${100 + i * 60}px`,
-                      height: `${20 + i * 12}px`,
-                      animationDelay: `${i * 0.5}s`,
-                      animationDuration: '3s'
+                      width: `${120 + i * 70}px`,
+                      height: `${24 + i * 14}px`,
+                      animationDelay: `${i * 0.3}s`,
+                      animationDuration: '4s'
+                    }}
+                  ></div>
+                ))}
+                
+                {/* Additional glowing circles */}
+                {[...Array(3)].map((_, i) => (
+                  <div
+                    key={i + 7}
+                    className="absolute left-1/2 top-1/2 transform -translate-x-1/2 -translate-y-1/2 bg-cyan-400/10 rounded-full animate-pulse blur-sm"
+                    style={{
+                      width: `${200 + i * 100}px`,
+                      height: `${40 + i * 20}px`,
+                      animationDelay: `${i * 0.7}s`,
+                      animationDuration: '5s'
                     }}
                   ></div>
                 ))}
